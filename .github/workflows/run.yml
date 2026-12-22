@@ -26,6 +26,7 @@ jobs:
           OCT_FREE_AD=$OCI_AD
           OCI_SUBNET_ID=$OCI_SUBNET_ID
           SSH_AUTHORIZED_KEYS_FILE=/tmp/oci_ssh.pub
+          DISPLAY_NAME=mudlet-arm
           REQUEST_WAIT_TIME_SECS=120
           OCI_COMPUTE_SHAPE=VM.Standard.A1.Flex
           OPERATING_SYSTEM="Canonical Ubuntu"
