@@ -19,12 +19,13 @@ jobs:
         run: |
           printf '%s\n' "$OCI_PRIVATE_KEY" > /tmp/oci_api_private_key.pem
           chmod 600 /tmp/oci_api_private_key.pem
+          printf '%s\n' "$OCI_SSH_PUB" > /tmp/oci_ssh.pub
           printf '%s\n' "$OCI_CONFIG" > oci_config
           cat > oci.env <<EOF
           OCI_CONFIG=oci_config
           OCT_FREE_AD=$OCI_AD
           OCI_SUBNET_ID=$OCI_SUBNET_ID
-          OCI_SSH_PUBLIC_KEY=$OCI_SSH_PUB
+          SSH_AUTHORIZED_KEYS_FILE=/tmp/oci_ssh.pub
           REQUEST_WAIT_TIME_SECS=120
           OCI_COMPUTE_SHAPE=VM.Standard.A1.Flex
           OPERATING_SYSTEM="Canonical Ubuntu"
