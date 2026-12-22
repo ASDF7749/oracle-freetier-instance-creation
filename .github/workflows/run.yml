@@ -27,6 +27,8 @@ jobs:
           OCI_SSH_PUBLIC_KEY=$OCI_SSH_PUB
           REQUEST_WAIT_TIME_SECS=120
           OCI_COMPUTE_SHAPE=VM.Standard.A1.Flex
+          OPERATING_SYSTEM="Canonical Ubuntu"
+          OS_VERSION=22.04
           OCI_OCPUS=1
           OCI_MEMORY_IN_GBS=6
           ASSIGN_PUBLIC_IP=true
