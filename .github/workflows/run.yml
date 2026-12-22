@@ -1,0 +1,38 @@
+name: grab-oracle
+on:
+  schedule:
+    - cron: "0 */5 * * *"
+  workflow_dispatch: {}
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write keys
+        env:
+          OCI_CONFIG: ${{ secrets.OCI_CONFIG }}
+          OCI_PRIVATE_KEY: ${{ secrets.OCI_PRIVATE_KEY }}
+          OCI_SSH_PUB: ${{ secrets.OCI_SSH_PUB }}
+          OCI_AD: ${{ secrets.OCI_AD }}
+          OCI_SUBNET_ID: ${{ secrets.OCI_SUBNET_ID }}
+        run: |
+          printf '%s\n' "$OCI_PRIVATE_KEY" > /tmp/oci_api_private_key.pem
+          chmod 600 /tmp/oci_api_private_key.pem
+          printf '%s\n' "$OCI_CONFIG" > oci_config
+          cat > oci.env <<EOF
+          OCI_CONFIG=oci_config
+          OCT_FREE_AD=$OCI_AD
+          OCI_SUBNET_ID=$OCI_SUBNET_ID
+          OCI_SSH_PUBLIC_KEY=$OCI_SSH_PUB
+          REQUEST_WAIT_TIME_SECS=120
+          OCI_COMPUTE_SHAPE=VM.Standard.A1.Flex
+          OCI_OCPUS=1
+          OCI_MEMORY_IN_GBS=6
+          ASSIGN_PUBLIC_IP=true
+          BOOT_VOLUME_SIZE=50
+          EOF
+      - name: Run
+        run: |
+          pip install -r requirements.txt
+          python3 main.py
